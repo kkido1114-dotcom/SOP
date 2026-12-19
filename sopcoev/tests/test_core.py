@@ -131,3 +131,22 @@ def test_pending_judgment_when_cycle_enabled(tmp_path):
     with pytest.raises(RuntimeError):
         r.record_cycle(res["state_digest"], 0.1)
     assert r.propose(case / "candidates" / "c01_ontology_vocab.json")["decision"] == "accepted"
+
+
+def test_r06_after_qa_rejection_requires_hold(run):
+    """R06（§3.5）：QA未承認の後に HoldProcess を経ない経路を反例として検出する。"""
+    r, case = run
+    for c in ORDER:
+        r.propose(case / "candidates" / f"{c}.json")
+    reqs6 = RequirementSet(**yaml.safe_load((EX / "requirements_r06.yaml").read_text(encoding="utf-8"))).requirements
+    r06 = [x for x in reqs6 if x.id == "R06"]
+    wf = Workflow.load(r.root / "current" / "workflow.yaml")
+    assert not [v for v in verify(wf, r06) if v.req_id == "R06"]
+    bad = wf.model_copy(deep=True)
+    for t in bad.transitions:
+        if t.id == "t7":
+            t.task = "AdvanceProcess"
+            t.dst = "done"
+    vio = [v for v in verify(bad, r06) if v.req_id == "R06"]
+    assert vio and vio[0].critical
+    assert [s.task for s in vio[0].trace][-2:] == ["QAReview", "AdvanceProcess"]

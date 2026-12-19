@@ -144,12 +144,17 @@ def check_requirement(ts: TransitionSystem, r: Requirement) -> Violation | None:
     def flag_after(flag: bool, s: State, t, n: State) -> bool:
         if t.task == f.task:
             return False
+        if f.kind == "cond_reach" and f.after:
+            # タスク after の実行直後に unless_var が偽なら義務を発生させる
+            if t.task == f.after and not (f.unless_var and f.unless_var in n[1]):
+                return True
+            return flag
         # 立ち上がり（偽→真）でのみ義務を発生させる
         if f.kind == "cond_reach" and f.if_var not in s[1] and f.if_var in n[1]:
             return True
         return flag
 
-    start_flag = f.kind == "reach" or (f.if_var in ts.init[1])
+    start_flag = f.kind == "reach" or (f.kind == "cond_reach" and not f.after and f.if_var in ts.init[1])
     init = (ts.init, start_flag)
     seen, parent = {init}, {}
     q = deque([init])

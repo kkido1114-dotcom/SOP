@@ -1,0 +1,20 @@
+# RunConfig（パスはこのファイルからの相対）
+sop: sop.md
+ir: ir.json
+requirements: requirements_r06.yaml
+cqs: cqs.yaml
+standard:
+  - ../../ontology/standard/stub_core.yaml
+  - ../../ontology/standard/stub_cmc.yaml
+extension: ontology_ext_v0.yaml
+workflow: workflow_v0.yaml
+weights:
+  alpha_cycle: 0.0      # 独立judgeを使う場合は >0 にして `sopcoev judge` で判定を記録
+  beta_coverage: 1.0
+  gamma_cq: 1.0
+  delta_behavior: 1.0
+  lambda_onto: 0.02
+  mu_wf: 0.005
+  eta_regression: 1.0
+epsilon: 0.005
+max_proposals: 50

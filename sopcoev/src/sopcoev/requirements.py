@@ -12,7 +12,8 @@ class Formula(BaseModel):
     """検証可能な要求の形式。
 
     reach       : 開始から終端までの全経路で task が実行される
-    cond_reach  : 変数 if_var が真になった全経路で task が実行される
+    cond_reach  : 変数 if_var が真になった全経路で task が実行される。
+                  after を指定した場合は「タスク after の実行直後に unless_var が偽」の全経路で task が実行される
     invariant   : when_var が真かつ unless_var が偽の状態で task(never) を実行しない
     evidence    : task の出力に output が含まれる
     """
@@ -24,6 +25,7 @@ class Formula(BaseModel):
     when_var: str | None = None
     unless_var: str | None = None
     output: str | None = None
+    after: str | None = None
     concepts: list[str] = Field(default=[], description="要求が前提とする概念（診断で使用）")
 
 
