@@ -1,0 +1,18 @@
+{
+ "id": "c01_ontology_operator_synonym",
+ "target": "ontology",
+ "rationale": "Operator（作業者）は標準 cmc:OperatorRole と同一の役割概念。表記ゆれなので拡張層aliasesに同義語登録（§3.1〜3.3,3.6 の『作業者』）。",
+ "addresses": [
+  "Operator",
+  "CQ4"
+ ],
+ "ops": [
+  {
+   "op": "add_synonym",
+   "args": {
+    "id": "cmc:OperatorRole",
+    "synonym": "Operator"
+   }
+  }
+ ]
+}

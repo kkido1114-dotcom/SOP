@@ -1,0 +1,7 @@
+# Competency Questions（反復前に凍結）
+cqs:
+  - {id: CQ1, question: QA承認という概念を表現できるか, ask: concept_exists, args: [QAApproval]}
+  - {id: CQ2, question: 逸脱記録は記録（Record）の一種か, ask: subclass_of, args: [DeviationRecord, Record]}
+  - {id: CQ3, question: 影響評価タスクは影響評価書を出力するか, ask: task_output, args: [AssessImpact, ImpactAssessment]}
+  - {id: CQ4, question: QAレビューは誰が行うか（QA担当者か）, ask: task_role, args: [QAReview, QAOfficer]}
+  - {id: CQ5, question: QA報告タスクはQA報告書を出力するか, ask: task_output, args: [ReportToQA, QAReport]}

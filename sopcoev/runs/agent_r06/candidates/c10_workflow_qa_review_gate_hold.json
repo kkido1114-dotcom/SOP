@@ -1,0 +1,16 @@
+{
+ "id": "c10_workflow_qa_review_gate_hold",
+ "target": "workflow",
+ "rationale": "R04（反例: significant_impact=True ∧ qa_approved=False で AdvanceProcess 実行可能）・CQ4、かつ R06 を破らない設計。SOP §3.4『QA担当者の承認が得られるまで、次工程へ移行してはならない。』: 変数 qa_approved（concept QAApproval, IR E6）を導入し、ReportToQA 後に QAReview（IR E7, role QAOfficer, inputs QAReport）を挿入、承認結果は環境の非決定選択（nondet）。承認時のみ AdvanceProcess（guard qa_approved）。§3.5『QA担当者が承認しない場合、工程の保留を継続し』: 未承認時は HoldProcess（IR E8, role Operator）を実行し、状態 held で終える。『QA担当者の指示に従う』の内容（再レビュー・中止等）は原文に定義がないため経路を作らず、held を本WFの形式化範囲の終端として add_terminal（工程完了ではない）。後続処置は escalations.md に記載。R06 と同時に満たさないとハード違反が残るため1候補にまとめた。",
+ "addresses": ["R04", "R06", "CQ4"],
+ "ops": [
+  {"op": "add_variable", "args": {"name": "qa_approved", "initial": false, "concept": "QAApproval"}},
+  {"op": "add_task", "args": {"name": "QAReview", "role": "QAOfficer", "inputs": ["QAReport"], "outputs": [], "concept": "core:PlannedProcess", "evidence": "E7"}},
+  {"op": "add_task", "args": {"name": "HoldProcess", "role": "Operator", "inputs": [], "outputs": [], "concept": "core:PlannedProcess", "evidence": "E8"}},
+  {"op": "remove_transition", "args": {"id": "t5"}},
+  {"op": "add_transition", "args": {"id": "t6", "src": "reported", "task": "QAReview", "dst": "reviewed", "guard": "true", "effects": {"qa_approved": "nondet"}}},
+  {"op": "add_transition", "args": {"id": "t7", "src": "reviewed", "task": "AdvanceProcess", "dst": "done", "guard": "qa_approved", "effects": {}}},
+  {"op": "add_transition", "args": {"id": "t8", "src": "reviewed", "task": "HoldProcess", "dst": "held", "guard": "not qa_approved", "effects": {}}},
+  {"op": "add_terminal", "args": {"state": "held"}}
+ ]
+}

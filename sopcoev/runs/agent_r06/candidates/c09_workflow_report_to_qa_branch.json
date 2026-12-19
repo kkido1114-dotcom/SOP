@@ -1,0 +1,12 @@
+{
+ "id": "c09_workflow_report_to_qa_branch",
+ "target": "workflow",
+ "rationale": "R03（反例: t1→t2[significant_impact]→t3 AdvanceProcess→done で ReportToQA 未実行）・CQ5。SOP §3.3『重大な品質影響が疑われる場合、作業者はQA担当者に報告し』、§3.6『重大な品質影響が疑われない場合、作業者は記録を確定し次工程へ移行する』に従い、assessed で significant_impact により分岐する。t3 を not significant_impact に限定し、significant_impact 側に ReportToQA（IR E5, role Operator, outputs QAReport）を挿入する。報告後の移行は暫定的に既存どおり AdvanceProcess へ接続（R04 は次候補でQA承認ガードを入れて解消。本候補単独ではデッドロック・終端不能を生まない）。",
+ "addresses": ["R03", "CQ5"],
+ "ops": [
+  {"op": "add_task", "args": {"name": "ReportToQA", "role": "Operator", "inputs": ["ImpactAssessment"], "outputs": ["QAReport"], "concept": "core:PlannedProcess", "evidence": "E5"}},
+  {"op": "set_guard", "args": {"id": "t3", "guard": "not significant_impact"}},
+  {"op": "add_transition", "args": {"id": "t4", "src": "assessed", "task": "ReportToQA", "dst": "reported", "guard": "significant_impact", "effects": {}}},
+  {"op": "add_transition", "args": {"id": "t5", "src": "reported", "task": "AdvanceProcess", "dst": "done", "guard": "true", "effects": {}}}
+ ]
+}

@@ -1,0 +1,101 @@
+name: do_deviation
+start: detected
+terminals:
+- done
+- held
+variables:
+  significant_impact:
+    initial: false
+    concept: null
+  qa_approved:
+    initial: false
+    concept: QAApproval
+tasks:
+  RecordDeviation:
+    role: Operator
+    inputs: []
+    outputs:
+    - DeviationRecord
+    concept: null
+    evidence: E2
+  AssessImpact:
+    role: Operator
+    inputs:
+    - DeviationRecord
+    outputs:
+    - ImpactAssessment
+    - DecisionRationale
+    concept: null
+    evidence: E3
+  AdvanceProcess:
+    role: Operator
+    inputs: []
+    outputs: []
+    concept: null
+    evidence: E9
+  ReportToQA:
+    role: Operator
+    inputs:
+    - ImpactAssessment
+    outputs:
+    - QAReport
+    concept: core:PlannedProcess
+    evidence: E5
+  QAReview:
+    role: QAOfficer
+    inputs:
+    - QAReport
+    outputs: []
+    concept: core:PlannedProcess
+    evidence: E7
+  HoldProcess:
+    role: Operator
+    inputs: []
+    outputs: []
+    concept: core:PlannedProcess
+    evidence: E8
+transitions:
+- id: t1
+  src: detected
+  task: RecordDeviation
+  dst: recorded
+  guard: 'true'
+  effects: {}
+- id: t2
+  src: recorded
+  task: AssessImpact
+  dst: assessed
+  guard: 'true'
+  effects:
+    significant_impact: nondet
+- id: t3
+  src: assessed
+  task: AdvanceProcess
+  dst: done
+  guard: not significant_impact
+  effects: {}
+- id: t4
+  src: assessed
+  task: ReportToQA
+  dst: reported
+  guard: significant_impact
+  effects: {}
+- id: t6
+  src: reported
+  task: QAReview
+  dst: reviewed
+  guard: 'true'
+  effects:
+    qa_approved: nondet
+- id: t7
+  src: reviewed
+  task: AdvanceProcess
+  dst: done
+  guard: qa_approved
+  effects: {}
+- id: t8
+  src: reviewed
+  task: HoldProcess
+  dst: held
+  guard: not qa_approved
+  effects: {}

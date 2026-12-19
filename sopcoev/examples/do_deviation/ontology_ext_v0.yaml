@@ -1,0 +1,8 @@
+# 拡張知識層（初期は空）。編集は sopcoev propose 経由のみ。
+name: ext-sop
+namespace: "urn:sopcoev:ext#"
+frozen: false
+version: "0"
+imports: [stub-core, stub-cmc]
+classes: {}
+properties: {}

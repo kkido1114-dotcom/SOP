@@ -1,0 +1,21 @@
+# デモ用スタブ（IOF Core / BFO 2020 の代用）。実プロジェクトでは
+# adapters/rdf.py で取り込んだ IOF Core モジュールに置き換える。IRIは実在のIOF IRIではない。
+name: stub-core
+namespace: "urn:sopcoev:stub-core#"
+frozen: true
+version: "demo-1"
+classes:
+  core:Entity: {label: Entity, status: approved}
+  core:Process: {label: Process, parents: [core:Entity], status: approved}
+  core:PlannedProcess: {label: Planned Process, parents: [core:Process], status: approved}
+  core:MaterialEntity: {label: Material Entity, parents: [core:Entity], status: approved}
+  core:Agent: {label: Agent, parents: [core:MaterialEntity], status: approved}
+  core:Role: {label: Role, parents: [core:Entity], status: approved}
+  core:InformationContentEntity: {label: Information Content Entity, parents: [core:Entity], status: approved}
+  core:Record: {label: Record, parents: [core:InformationContentEntity], status: approved}
+  core:Quality: {label: Quality, parents: [core:Entity], status: approved}
+properties:
+  core:hasParticipant: {label: has participant, domain: core:Process, range: core:Entity}
+  core:hasOutput: {label: has output, domain: core:PlannedProcess, range: core:Entity}
+disjoint:
+  - [core:Process, core:MaterialEntity, core:InformationContentEntity]

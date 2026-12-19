@@ -1,0 +1,19 @@
+# デモ用スタブ（IOF BMIC + Pistoia CMC Process Ontology の代用）。
+# 実プロジェクトでは adapters/rdf.py で取り込んだ実モジュール（版固定）に置き換える。
+name: stub-cmc
+namespace: "urn:sopcoev:stub-cmc#"
+frozen: true
+version: "demo-1"
+imports: [stub-core]
+classes:
+  cmc:ManufacturingProcess: {label: Manufacturing Process, parents: [core:PlannedProcess], status: approved}
+  cmc:CellCultureProcess: {label: Cell Culture Process, parents: [cmc:ManufacturingProcess], status: approved}
+  cmc:Equipment: {label: Equipment, parents: [core:MaterialEntity], status: approved}
+  cmc:Bioreactor: {label: Bioreactor, parents: [cmc:Equipment], status: approved}
+  cmc:ProcessParameter: {label: Process Parameter, parents: [core:Quality], status: approved}
+  cmc:DissolvedOxygen: {label: Dissolved Oxygen, parents: [cmc:ProcessParameter], synonyms: [DO], status: approved}
+  cmc:OperatorRole: {label: Operator Role, parents: [core:Role], status: approved}
+  cmc:QualityAssuranceRole: {label: Quality Assurance Role, parents: [core:Role], status: approved}
+  cmc:Recipe: {label: Recipe, parents: [core:InformationContentEntity], status: approved}
+properties:
+  cmc:hasParameter: {label: has parameter, domain: cmc:ManufacturingProcess, range: cmc:ProcessParameter}

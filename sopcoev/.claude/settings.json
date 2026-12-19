@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sopcoev:*)",
+      "Bash(python -m sopcoev.cli:*)",
+      "Bash(pytest:*)"
+    ],
+    "deny": [
+      "Edit(ontology/standard/**)",
+      "Write(ontology/standard/**)",
+      "Edit(**/requirements.yaml)",
+      "Write(**/requirements.yaml)",
+      "Edit(**/cqs.yaml)",
+      "Edit(runs/*/freeze.json)",
+      "Write(runs/*/freeze.json)",
+      "Edit(runs/*/history.jsonl)",
+      "Write(runs/*/history.jsonl)",
+      "Edit(runs/*/current/**)",
+      "Write(runs/*/current/**)",
+      "Edit(runs/*/reports/cycle_cache.json)",
+      "Write(runs/*/reports/cycle_cache.json)",
+      "Edit(src/sopcoev/evaluate.py)",
+      "Edit(src/sopcoev/run.py)"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+sop: /home/user/SOP/sopcoev/examples/do_deviation/sop.md
+ir: /home/user/SOP/sopcoev/examples/do_deviation/ir.json
+requirements: /home/user/SOP/sopcoev/examples/do_deviation/requirements_r06.yaml
+cqs: /home/user/SOP/sopcoev/examples/do_deviation/cqs.yaml
+standard:
+- /home/user/SOP/sopcoev/ontology/standard/stub_core.yaml
+- /home/user/SOP/sopcoev/ontology/standard/stub_cmc.yaml
+extension: /home/user/SOP/sopcoev/examples/do_deviation/ontology_ext_v0.yaml
+workflow: /home/user/SOP/sopcoev/examples/do_deviation/workflow_v0.yaml
+weights:
+  alpha_cycle: 0.0
+  beta_coverage: 1.0
+  gamma_cq: 1.0
+  delta_behavior: 1.0
+  lambda_onto: 0.02
+  mu_wf: 0.005
+  eta_regression: 1.0
+epsilon: 0.005
+max_proposals: 50

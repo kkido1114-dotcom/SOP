@@ -1,0 +1,27 @@
+{
+  "state_digest": "5545866c4b56b91f",
+  "hard_violations": [],
+  "n_hard": 0,
+  "loss": 0.203,
+  "terms": {
+    "cycle": 0.0,
+    "coverage": 0.0,
+    "cq": 0.0,
+    "behavior": 0.0,
+    "onto_cost": 0.128,
+    "wf_cost": 0.075,
+    "regression": 0.0
+  },
+  "violations": [],
+  "unresolved_concepts": [],
+  "cq_failed": [],
+  "notes": [],
+  "diagnosis": [],
+  "converged": true,
+  "budget": {
+    "proposals": 11,
+    "accepted": 11,
+    "max_proposals": 50,
+    "epsilon": 0.005
+  }
+}
