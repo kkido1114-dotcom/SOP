@@ -1,0 +1,9 @@
+{
+  "id": "c02_ontology_qa_approval",
+  "target": "ontology",
+  "rationale": "R04の前提概念QAApprovalが標準層にない。承認行為は計画された過程の一種として最小拡張。",
+  "addresses": ["R04", "CQ1"],
+  "ops": [
+    {"op": "add_class", "args": {"id": "ext:QAApproval", "label": "QA Approval", "parents": ["core:PlannedProcess"], "source": "SOP-CC-014 v3 §3.4"}}
+  ]
+}

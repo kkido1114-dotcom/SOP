@@ -1,0 +1,28 @@
+{
+  "sop_id": "SOP-CC-014",
+  "version": "3",
+  "elements": [
+    {"id": "E1", "kind": "trigger", "label": "DODeviationDetected", "concept_refs": ["DODeviation", "DissolvedOxygen"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.1", "quote": "DOが管理範囲を逸脱したことを検知した場合"}},
+    {"id": "E2", "kind": "action", "label": "RecordDeviation", "role": "Operator", "outputs": ["DeviationRecord"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.1", "quote": "直ちに逸脱記録を作成する"}},
+    {"id": "E3", "kind": "action", "label": "AssessImpact", "role": "Operator", "inputs": ["DeviationRecord"],
+     "outputs": ["ImpactAssessment", "DecisionRationale"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.2", "quote": "逸脱記録に基づき品質への影響評価を実施する。影響評価には判断根拠を記載する。"}},
+    {"id": "E4", "kind": "decision", "label": "SignificantImpactSuspected",
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.3", "quote": "重大な品質影響が疑われる場合"}},
+    {"id": "E5", "kind": "action", "label": "ReportToQA", "role": "Operator", "outputs": ["QAReport"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.3", "quote": "QA担当者に報告し、次工程への移行を保留する"}},
+    {"id": "E6", "kind": "guard", "label": "QAApproved before AdvanceProcess", "concept_refs": ["QAApproval"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.4", "quote": "QA担当者の承認が得られるまで、次工程へ移行してはならない。"}},
+    {"id": "E7", "kind": "action", "label": "QAReview", "role": "QAOfficer", "inputs": ["QAReport"], "concept_refs": ["QAApproval"],
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.4", "quote": "QA担当者の承認"}},
+    {"id": "E8", "kind": "action", "label": "HoldProcess", "role": "Operator",
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.5", "quote": "工程の保留を継続し、QA担当者の指示に従う"}},
+    {"id": "E9", "kind": "action", "label": "AdvanceProcess", "role": "Operator",
+     "evidence": {"sop_id": "SOP-CC-014", "version": "3", "section": "3.6", "quote": "記録を確定し次工程へ移行する"}}
+  ],
+  "open_issues": [
+    {"id": "OI1", "description": "QA担当者の承認期限・承認者の職務分離要件は原文に記載がない（推測で確定しない）"}
+  ]
+}

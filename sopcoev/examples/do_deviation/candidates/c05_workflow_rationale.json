@@ -1,0 +1,9 @@
+{
+  "id": "c05_workflow_rationale",
+  "target": "workflow",
+  "rationale": "R05（判断根拠の保存）：AssessImpactの出力にDecisionRationaleを追加。",
+  "addresses": ["R05"],
+  "ops": [
+    {"op": "update_task", "args": {"name": "AssessImpact", "fields": {"outputs": ["ImpactAssessment", "DecisionRationale"]}}}
+  ]
+}

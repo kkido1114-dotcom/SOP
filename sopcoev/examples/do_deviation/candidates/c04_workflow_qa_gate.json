@@ -1,0 +1,18 @@
+{
+  "id": "c04_workflow_qa_gate",
+  "target": "workflow",
+  "rationale": "既存Ontologyで表現可能になったため、WFのみ修正。重大影響の疑いがあればQA報告→保留→QAレビュー、承認時のみ移行。未承認時は保留継続。",
+  "addresses": ["R03", "R04", "CQ4", "CQ5"],
+  "ops": [
+    {"op": "add_variable", "args": {"name": "qa_approved", "initial": false, "concept": "QAApproval"}},
+    {"op": "add_task", "args": {"name": "ReportToQA", "role": "Operator", "outputs": ["QAReport"], "evidence": "E5"}},
+    {"op": "add_task", "args": {"name": "QAReview", "role": "QAOfficer", "inputs": ["QAReport"], "concept": "QAApproval", "evidence": "E7"}},
+    {"op": "add_task", "args": {"name": "HoldProcess", "role": "Operator", "evidence": "E8"}},
+    {"op": "set_guard", "args": {"id": "t3", "guard": "not significant_impact"}},
+    {"op": "add_transition", "args": {"id": "t4", "src": "assessed", "task": "ReportToQA", "dst": "on_hold", "guard": "significant_impact"}},
+    {"op": "add_transition", "args": {"id": "t5", "src": "on_hold", "task": "QAReview", "dst": "reviewed", "effects": {"qa_approved": "nondet"}}},
+    {"op": "add_transition", "args": {"id": "t6", "src": "reviewed", "task": "AdvanceProcess", "dst": "done", "guard": "qa_approved"}},
+    {"op": "add_terminal", "args": {"state": "held_per_qa"}},
+    {"op": "add_transition", "args": {"id": "t7", "src": "reviewed", "task": "HoldProcess", "dst": "held_per_qa", "guard": "not qa_approved"}}
+  ]
+}

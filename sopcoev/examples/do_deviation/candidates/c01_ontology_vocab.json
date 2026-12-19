@@ -1,0 +1,15 @@
+{
+  "id": "c01_ontology_vocab",
+  "target": "ontology",
+  "rationale": "役割は標準概念と同一なので同義語登録（新規クラスを作らない）。記録類は標準core:Recordより具体的なのでサブクラス追加。",
+  "addresses": ["unresolved:Operator", "unresolved:QAOfficer", "unresolved:DeviationRecord", "unresolved:ImpactAssessment", "unresolved:QAReport", "unresolved:DecisionRationale", "unresolved:DODeviation"],
+  "ops": [
+    {"op": "add_synonym", "args": {"id": "cmc:OperatorRole", "synonym": "Operator"}},
+    {"op": "add_synonym", "args": {"id": "cmc:QualityAssuranceRole", "synonym": "QAOfficer"}},
+    {"op": "add_class", "args": {"id": "ext:DeviationRecord", "label": "Deviation Record", "parents": ["core:Record"], "source": "SOP-CC-014 v3 §3.1"}},
+    {"op": "add_class", "args": {"id": "ext:ImpactAssessment", "label": "Impact Assessment", "parents": ["core:Record"], "source": "SOP-CC-014 v3 §3.2"}},
+    {"op": "add_class", "args": {"id": "ext:DecisionRationale", "label": "Decision Rationale", "parents": ["core:InformationContentEntity"], "source": "SOP-CC-014 v3 §3.2"}},
+    {"op": "add_class", "args": {"id": "ext:QAReport", "label": "QA Report", "parents": ["core:Record"], "source": "SOP-CC-014 v3 §3.3"}},
+    {"op": "add_class", "args": {"id": "ext:DODeviation", "label": "DO Deviation", "parents": ["core:Process"], "source": "SOP-CC-014 v3 §3.1"}}
+  ]
+}

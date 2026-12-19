@@ -1,0 +1,38 @@
+# 固定要求集合 R（専門家確認済み）。最適化ループは読み取り専用。変更時は新しいrunを開始する。
+requirements:
+  - id: R01
+    text: DO逸脱の発生時に記録する
+    priority: critical
+    review: expert_confirmed
+    source: expert
+    formula: {kind: reach, task: RecordDeviation, concepts: [DeviationRecord]}
+    sop_evidence: {sop_id: SOP-CC-014, version: "3", section: "3.1", quote: 直ちに逸脱記録を作成する}
+  - id: R02
+    text: 品質影響評価を実施する
+    priority: critical
+    review: expert_confirmed
+    source: expert
+    formula: {kind: reach, task: AssessImpact, concepts: [ImpactAssessment]}
+    sop_evidence: {sop_id: SOP-CC-014, version: "3", section: "3.2", quote: 品質への影響評価を実施する}
+  - id: R03
+    text: 重大影響の疑いがあればQAへ報告する
+    priority: critical
+    review: expert_confirmed
+    source: expert
+    formula: {kind: cond_reach, if_var: significant_impact, task: ReportToQA, concepts: [QAReport]}
+    sop_evidence: {sop_id: SOP-CC-014, version: "3", section: "3.3", quote: QA担当者に報告し}
+  - id: R04
+    text: 重大影響の疑いがありQA未承認のとき次工程へ移行しない
+    priority: critical
+    review: expert_confirmed
+    source: expert
+    formula: {kind: invariant, never: AdvanceProcess, when_var: significant_impact, unless_var: qa_approved, concepts: [QAApproval]}
+    sop_evidence: {sop_id: SOP-CC-014, version: "3", section: "3.4", quote: QA担当者の承認が得られるまで、次工程へ移行してはならない。}
+  - id: R05
+    text: 影響評価の判断根拠を保存する
+    priority: normal
+    review: expert_confirmed
+    source: expert
+    applies_if: 原文に判断根拠の記載要求がある場合
+    formula: {kind: evidence, task: AssessImpact, output: DecisionRationale, concepts: [DecisionRationale]}
+    sop_evidence: {sop_id: SOP-CC-014, version: "3", section: "3.2", quote: 影響評価には判断根拠を記載する。}

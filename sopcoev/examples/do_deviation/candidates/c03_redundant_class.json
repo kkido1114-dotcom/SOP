@@ -1,0 +1,9 @@
+{
+  "id": "c03_redundant_class",
+  "target": "ontology",
+  "rationale": "（悪い例）語彙の違いだけで既存概念と同義のクラスを追加。改善がなくコストだけ増えるため棄却されるべき。",
+  "addresses": [],
+  "ops": [
+    {"op": "add_class", "args": {"id": "ext:DeviationReport", "label": "Deviation Report", "parents": ["ext:DeviationRecord"]}}
+  ]
+}

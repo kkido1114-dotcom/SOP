@@ -1,0 +1,14 @@
+# 初期Workflow（意図的に不完全：QA報告・承認ガードなし）
+name: do_deviation
+start: detected
+terminals: [done]
+variables:
+  significant_impact: {initial: false}
+tasks:
+  RecordDeviation: {role: Operator, outputs: [DeviationRecord], evidence: E2}
+  AssessImpact: {role: Operator, inputs: [DeviationRecord], outputs: [ImpactAssessment], evidence: E3}
+  AdvanceProcess: {role: Operator, evidence: E9}
+transitions:
+  - {id: t1, src: detected, task: RecordDeviation, dst: recorded}
+  - {id: t2, src: recorded, task: AssessImpact, dst: assessed, effects: {significant_impact: nondet}}
+  - {id: t3, src: assessed, task: AdvanceProcess, dst: done}
