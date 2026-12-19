@@ -1,4 +1,5 @@
-runs/
+runs/*
+!runs/agent_r06/
 __pycache__/
 *.egg-info/
 .pytest_cache/

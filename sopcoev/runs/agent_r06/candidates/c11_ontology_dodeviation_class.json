@@ -1,0 +1,21 @@
+{
+ "id": "c11_ontology_dodeviation_class",
+ "target": "ontology",
+ "rationale": "E-O1 に対する人の決定に基づく: DO逸脱（§3.1『DOが管理範囲を逸脱したことを検知した場合』）は出来事（occurrent）として扱い、core:Process のサブクラスとして追加する。標準層に Deviation/Event 相当の概念がないため add_class とする。",
+ "addresses": [
+  "DODeviation"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:DODeviation",
+    "label": "DO Deviation",
+    "parents": [
+     "core:Process"
+    ],
+    "source": "SOP-CC-014 v3 §3.1"
+   }
+  }
+ ]
+}

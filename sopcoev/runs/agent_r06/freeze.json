@@ -1,0 +1,22 @@
+{
+  "evaluator_version": "0.1.0",
+  "sop": "44c487f0a71845b2a9ef0c6b01bb91429cac3b2b84433640769e477119f75cd1",
+  "requirements": "1d0d40fb5d498b2840363c0fbcaf2984a1d6783a9fc6726e1292d0080def1eb8",
+  "cqs": "0cbf28a8f8fb1d98b4fb5fd7669be2552ea11e59b9738f71e993629c1cd90176",
+  "ir": "7fa98ce6f9086da55a1f001152d27c748be3861622e9755f1120f26023255896",
+  "standard": {
+    "/home/user/SOP/sopcoev/ontology/standard/stub_core.yaml": "aa7ae46b951f3191dbbcc702ba03425038cda6342eb848fd50ba7d6462d58c4a",
+    "/home/user/SOP/sopcoev/ontology/standard/stub_cmc.yaml": "71e79f4279d5e6a0bc52b1bb8002f54fff802d6044ea0b102eede3db47624108"
+  },
+  "weights": {
+    "alpha_cycle": 0.0,
+    "beta_coverage": 1.0,
+    "gamma_cq": 1.0,
+    "delta_behavior": 1.0,
+    "lambda_onto": 0.02,
+    "mu_wf": 0.005,
+    "eta_regression": 1.0
+  },
+  "epsilon": 0.005,
+  "regression": {}
+}

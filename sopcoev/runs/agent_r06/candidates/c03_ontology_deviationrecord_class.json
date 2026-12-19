@@ -1,0 +1,22 @@
+{
+ "id": "c03_ontology_deviationrecord_class",
+ "target": "ontology",
+ "rationale": "逸脱記録（§3.1『直ちに逸脱記録を作成する』）は core:Record より具体的な記録。標準に同一概念がないため core:Record のサブクラスとして追加（CQ2）。",
+ "addresses": [
+  "DeviationRecord",
+  "CQ2"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:DeviationRecord",
+    "label": "Deviation Record",
+    "parents": [
+     "core:Record"
+    ],
+    "source": "SOP-CC-014 v3 §3.1"
+   }
+  }
+ ]
+}

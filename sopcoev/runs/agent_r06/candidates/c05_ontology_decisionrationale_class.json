@@ -1,0 +1,22 @@
+{
+ "id": "c05_ontology_decisionrationale_class",
+ "target": "ontology",
+ "rationale": "判断根拠（§3.2『影響評価には判断根拠を記載する』）は影響評価に記載される情報内容。core:InformationContentEntity のサブクラスとして追加（R05）。",
+ "addresses": [
+  "DecisionRationale",
+  "R05"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:DecisionRationale",
+    "label": "Decision Rationale",
+    "parents": [
+     "core:InformationContentEntity"
+    ],
+    "source": "SOP-CC-014 v3 §3.2"
+   }
+  }
+ ]
+}

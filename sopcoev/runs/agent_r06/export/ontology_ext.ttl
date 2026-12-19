@@ -1,0 +1,15 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix m0: <urn:sopcoev:stub-core#> .
+@prefix m1: <urn:sopcoev:stub-cmc#> .
+@prefix m2: <urn:sopcoev:ext#> .
+
+m2:DeviationRecord a owl:Class ; rdfs:label "Deviation Record" ; rdfs:subClassOf m0:Record .
+m2:ImpactAssessment a owl:Class ; rdfs:label "Impact Assessment" ; rdfs:subClassOf m0:InformationContentEntity .
+m2:DecisionRationale a owl:Class ; rdfs:label "Decision Rationale" ; rdfs:subClassOf m0:InformationContentEntity .
+m2:QAReport a owl:Class ; rdfs:label "QA Report" ; rdfs:subClassOf m0:InformationContentEntity .
+m2:QAApproval a owl:Class ; rdfs:label "QA Approval" ; rdfs:subClassOf m0:InformationContentEntity .
+m2:DODeviation a owl:Class ; rdfs:label "DO Deviation" ; rdfs:subClassOf m0:Process .
+m1:OperatorRole skos:altLabel "Operator" .
+m1:QualityAssuranceRole skos:altLabel "QAOfficer" .

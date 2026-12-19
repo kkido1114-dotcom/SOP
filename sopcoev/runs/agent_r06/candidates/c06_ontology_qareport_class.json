@@ -1,0 +1,23 @@
+{
+ "id": "c06_ontology_qareport_class",
+ "target": "ontology",
+ "rationale": "QA報告書（§3.3『QA担当者に報告し』）は ReportToQA の出力となる情報。core:InformationContentEntity のサブクラスとして追加（R03, CQ5）。",
+ "addresses": [
+  "QAReport",
+  "R03",
+  "CQ5"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:QAReport",
+    "label": "QA Report",
+    "parents": [
+     "core:InformationContentEntity"
+    ],
+    "source": "SOP-CC-014 v3 §3.3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "c07_ontology_qaapproval_class",
+ "target": "ontology",
+ "rationale": "QA承認（§3.4『QA担当者の承認が得られるまで、次工程へ移行してはならない』）は移行ガードとなる承認の決定（得られる/得られないもの）。行為ではなく決定内容として core:InformationContentEntity のサブクラスで追加（R04, CQ1）。行為か情報かは escalations.md に確認事項として記載。",
+ "addresses": [
+  "QAApproval",
+  "R04",
+  "CQ1"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:QAApproval",
+    "label": "QA Approval",
+    "parents": [
+     "core:InformationContentEntity"
+    ],
+    "source": "SOP-CC-014 v3 §3.4"
+   }
+  }
+ ]
+}

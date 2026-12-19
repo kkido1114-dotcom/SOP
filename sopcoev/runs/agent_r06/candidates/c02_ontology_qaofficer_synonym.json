@@ -1,0 +1,18 @@
+{
+ "id": "c02_ontology_qaofficer_synonym",
+ "target": "ontology",
+ "rationale": "QAOfficer（QA担当者）は標準 cmc:QualityAssuranceRole と同一の役割概念（§3.3〜3.5）。同義語登録で足りる。",
+ "addresses": [
+  "QAOfficer",
+  "CQ4"
+ ],
+ "ops": [
+  {
+   "op": "add_synonym",
+   "args": {
+    "id": "cmc:QualityAssuranceRole",
+    "synonym": "QAOfficer"
+   }
+  }
+ ]
+}

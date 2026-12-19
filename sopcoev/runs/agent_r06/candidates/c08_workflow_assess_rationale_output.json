@@ -1,0 +1,9 @@
+{
+ "id": "c08_workflow_assess_rationale_output",
+ "target": "workflow",
+ "rationale": "R05（evidence違反）。SOP §3.2『影響評価には判断根拠を記載する。』、IR E3 の outputs に DecisionRationale がある。AssessImpact の outputs に DecisionRationale を追加する（既存の ext:DecisionRationale で解決可能）。",
+ "addresses": ["R05"],
+ "ops": [
+  {"op": "update_task", "args": {"name": "AssessImpact", "fields": {"outputs": ["ImpactAssessment", "DecisionRationale"]}}}
+ ]
+}

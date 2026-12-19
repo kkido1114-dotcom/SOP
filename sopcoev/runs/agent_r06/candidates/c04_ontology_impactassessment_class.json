@@ -1,0 +1,22 @@
+{
+ "id": "c04_ontology_impactassessment_class",
+ "target": "ontology",
+ "rationale": "影響評価（§3.2『品質への影響評価を実施する。影響評価には判断根拠を記載する』）の成果物＝影響評価書。記載対象となる情報なので core:InformationContentEntity のサブクラスとして追加（CQ3）。",
+ "addresses": [
+  "ImpactAssessment",
+  "CQ3"
+ ],
+ "ops": [
+  {
+   "op": "add_class",
+   "args": {
+    "id": "ext:ImpactAssessment",
+    "label": "Impact Assessment",
+    "parents": [
+     "core:InformationContentEntity"
+    ],
+    "source": "SOP-CC-014 v3 §3.2"
+   }
+  }
+ ]
+}
